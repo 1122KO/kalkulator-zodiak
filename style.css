@@ -1,0 +1,191 @@
+:root {
+    --bg-color: #120030; /* Ungu gelap untuk latar */
+    --card-color: rgba(255, 255, 255, 0.05); /* Hampir transparan */
+    --text-color: #f0e6ff; /* Ungu muda */
+    --accent-color: #ffcc00; /* Emas untuk aksen */
+    --button-color: #8a2be2; /* Biru ungu */
+    --button-hover: #9933ff;
+    --error-color: #ff6347; /* Merah */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: radial-gradient(circle at center, #1e0040 0%, var(--bg-color) 100%);
+}
+
+.zodiac-app {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: var(--accent-color);
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.8;
+}
+
+/* Glassmorphism Card Style */
+.input-card, .result-card {
+    background: var(--card-color);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: transform 0.3s ease;
+}
+
+.input-card:hover, .result-card:hover {
+    transform: translateY(-5px);
+}
+
+.input-card h2, .result-card h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+input[type="number"], select {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    font-size: 1em;
+    outline: none;
+    transition: background-color 0.3s;
+}
+
+input[type="number"]:focus, select:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+/* Mengubah warna teks placeholder untuk visibilitas */
+::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+select option {
+    background-color: var(--bg-color); /* Warna latar untuk option */
+    color: var(--text-color);
+}
+
+#hitung-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#hitung-btn:hover {
+    background-color: var(--button-hover);
+    transform: scale(1.02);
+}
+
+/* Hasil Zodiak */
+.zodiac-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#zodiac-icon {
+    font-size: 6em; /* Ukuran icon besar */
+    margin-bottom: 10px;
+    animation: pulse 1.5s infinite alternate; /* Efek interaktif */
+}
+
+#zodiac-name {
+    font-size: 2em;
+    font-weight: 800;
+    color: var(--accent-color);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-weight: 600;
+    margin-top: 15px;
+    min-height: 20px; /* Menjaga tata letak */
+}
+
+.hidden {
+    display: none;
+}
+
+/* Animasi untuk icon zodiak */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 5px var(--accent-color);
+    }
+    100% {
+        transform: scale(1.05);
+        text-shadow: 0 0 15px var(--accent-color);
+    }
+}
+
+footer {
+    margin-top: 30px;
+    opacity: 0.6;
+    font-size: 0.9em;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 400px) {
+    header h1 {
+        font-size: 2em;
+    }
+    .input-card, .result-card {
+        padding: 20px;
+    }
+    #zodiac-icon {
+        font-size: 4em;
+    }
+    #zodiac-name {
+        font-size: 1.5em;
+    }
+}
